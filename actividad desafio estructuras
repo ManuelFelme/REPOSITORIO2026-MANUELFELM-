@@ -1,0 +1,70 @@
+#include <stdio.h>
+#include <stdlib.h>
+
+typedef struct {
+    int edad;
+    char iniciales[20];
+    char sangre[20];
+    float altura;
+} Paciente;
+
+void limpiar() {
+    int c;
+    do {
+        c = getchar();
+    } while (c != '\n' && c != EOF);
+}
+
+int main() {
+    Paciente paciente = {0, "", "", 0};
+    char texto[20] = "";
+    int i, opcion;
+
+    printf("Ingrese la edad: ");
+    scanf("%d", &paciente.edad);
+    limpiar();
+    printf("Ingrese las iniciales: ");
+    scanf("%19[^\n]", paciente.iniciales);
+    limpiar();
+    printf("Ingrese el tipo de sangre: ");
+    scanf("%19[^\n]", paciente.sangre);
+    limpiar();
+    printf("Ingrese la altura en metros: ");
+    scanf("%19[^\n]", texto);
+    limpiar();
+
+    for (i = 0; texto[i] != '\0'; i++) {
+        if (texto[i] == ',') {
+            texto[i] = '.';
+        }
+    }
+    paciente.altura = atof(texto);
+
+    do {
+        printf("\n1. Edad\n");
+        printf("2. Iniciales\n");
+        printf("3. Tipo de sangre\n");
+        printf("4. Altura\n");
+        printf("5. Salir\n");
+        printf("Que dato quiere imprimir?: ");
+        opcion = 0;
+        if (scanf("%d", &opcion) == EOF) {
+            break;
+        }
+        limpiar();
+
+        if (opcion == 1) {
+            printf("Edad: %d\n", paciente.edad);
+        } else if (opcion == 2) {
+            printf("Iniciales: %s\n", paciente.iniciales);
+        } else if (opcion == 3) {
+            printf("Tipo de sangre: %s\n", paciente.sangre);
+        } else if (opcion == 4) {
+            printf("Altura: %.2f m\n", paciente.altura);
+        } else if (opcion != 5) {
+            printf("Opcion incorrecta\n");
+        }
+    } while (opcion != 5);
+
+    return 0;
+}
