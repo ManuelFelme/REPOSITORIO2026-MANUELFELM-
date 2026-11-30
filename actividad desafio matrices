@@ -1,0 +1,65 @@
+#include <stdio.h>
+
+int main() {
+    int tabla_and[4][3] = {{0, 0}, {0, 1}, {1, 0}, {1, 1}};
+    int tabla_or[4][3] = {{0, 0}, {0, 1}, {1, 0}, {1, 1}};
+    int tabla_xor[4][3] = {{0, 0}, {0, 1}, {1, 0}, {1, 1}};
+    int tabla_nand[4][3] = {{0, 0, 1}, {0, 1, 1}, {1, 0, 1}, {1, 1, 0}};
+    int i, j;
+
+    printf("Complete la tabla AND\n");
+    for (i = 0; i < 4; i++) {
+        printf("%d AND %d = ", tabla_and[i][0], tabla_and[i][1]);
+        scanf("%d", &tabla_and[i][2]);
+    }
+
+    printf("\nComplete la tabla OR\n");
+    for (i = 0; i < 4; i++) {
+        printf("%d OR %d = ", tabla_or[i][0], tabla_or[i][1]);
+        scanf("%d", &tabla_or[i][2]);
+    }
+
+    printf("\nComplete la tabla XOR\n");
+    for (i = 0; i < 4; i++) {
+        printf("%d XOR %d = ", tabla_xor[i][0], tabla_xor[i][1]);
+        scanf("%d", &tabla_xor[i][2]);
+    }
+
+    printf("\nTabla AND\n");
+    printf("A\tB\tS\n");
+    for (i = 0; i < 4; i++) {
+        for (j = 0; j < 3; j++) {
+            printf("%d\t", tabla_and[i][j]);
+        }
+        printf("\n");
+    }
+
+    printf("\nTabla OR\n");
+    printf("A\tB\tS\n");
+    for (i = 0; i < 4; i++) {
+        for (j = 0; j < 3; j++) {
+            printf("%d\t", tabla_or[i][j]);
+        }
+        printf("\n");
+    }
+
+    printf("\nTabla XOR\n");
+    printf("A\tB\tS\n");
+    for (i = 0; i < 4; i++) {
+        for (j = 0; j < 3; j++) {
+            printf("%d\t", tabla_xor[i][j]);
+        }
+        printf("\n");
+    }
+
+    printf("\nTabla NAND\n");
+    printf("A\tB\tS\n");
+    for (i = 0; i < 4; i++) {
+        for (j = 0; j < 3; j++) {
+            printf("%d\t", tabla_nand[i][j]);
+        }
+        printf("\n");
+    }
+
+    return 0;
+}
