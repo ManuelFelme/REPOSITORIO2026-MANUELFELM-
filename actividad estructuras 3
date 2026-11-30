@@ -1,0 +1,49 @@
+#include <stdio.h>
+
+struct Alumno {
+    char nombre[50];
+    int edad;
+    int anio;
+};
+
+int main() {
+    struct Alumno alumnos[3];
+    int i, num;
+
+    for (i = 0; i < 3; i++) {
+        printf("\nAlumno %d\n", i + 1);
+        printf("Ingrese el nombre: ");
+        scanf(" %49[^\n]", alumnos[i].nombre);
+        printf("Ingrese la edad: ");
+        scanf("%d", &alumnos[i].edad);
+        printf("Ingrese el anio: ");
+        scanf("%d", &alumnos[i].anio);
+    }
+
+    do {
+        for (i = 0; i < 3; i++) {
+            printf("\nDatos del alumno %d\n", i + 1);
+            printf("Nombre: %s\n", alumnos[i].nombre);
+            printf("Edad: %d\n", alumnos[i].edad);
+            printf("Anio: %d\n", alumnos[i].anio);
+        }
+
+        printf("\nQue alumno quiere modificar? (1 a 3, 0 para salir): ");
+        if (scanf("%d", &num) != 1) {
+            break;
+        }
+
+        if (num >= 1 && num <= 3) {
+            printf("Ingrese el nuevo nombre: ");
+            scanf(" %49[^\n]", alumnos[num - 1].nombre);
+            printf("Ingrese la nueva edad: ");
+            scanf("%d", &alumnos[num - 1].edad);
+            printf("Ingrese el nuevo anio: ");
+            scanf("%d", &alumnos[num - 1].anio);
+        } else if (num != 0) {
+            printf("Ese alumno no existe\n");
+        }
+    } while (num != 0);
+
+    return 0;
+}
