@@ -1,0 +1,70 @@
+#include <stdio.h>
+#include <string.h>
+
+void limpiar() {
+    int c;
+    do {
+        c = getchar();
+    } while (c != '\n' && c != EOF);
+}
+
+int main() {
+    int vector[5] = {0};
+    int i, opcion, pos;
+    char respuesta[100] = "";
+
+    for (i = 0; i < 5; i++) {
+        printf("Ingrese el valor de la posicion %d: ", i);
+        scanf("%d", &vector[i]);
+        limpiar();
+    }
+
+    do {
+        printf("\n1. Ver un valor\n");
+        printf("2. Modificar un valor\n");
+        printf("3. Imprimir el vector\n");
+        printf("Elija una opcion: ");
+        opcion = 0;
+        scanf("%d", &opcion);
+        limpiar();
+
+        if (opcion == 1 || opcion == 2) {
+            printf("Ingrese la posicion (0 a 4): ");
+            pos = -1;
+            scanf("%d", &pos);
+            limpiar();
+
+            if (pos < 0 || pos > 4) {
+                printf("Esa posicion no existe\n");
+            } else if (opcion == 1) {
+                printf("El valor es: %d\n", vector[pos]);
+            } else {
+                printf("Ingrese el nuevo valor: ");
+                scanf("%d", &vector[pos]);
+                limpiar();
+                printf("Valor modificado\n");
+            }
+        } else if (opcion == 3) {
+            for (i = 0; i < 5; i++) {
+                printf("Posicion %d: %d\n", i, vector[i]);
+            }
+        } else {
+            printf("Opcion incorrecta\n");
+        }
+
+        do {
+            printf("\nEscriba continuar o finalizar: ");
+            if (scanf("%99[^\n]", respuesta) == EOF) {
+                return 0;
+            }
+            limpiar();
+
+            if (strcmp(respuesta, "continuar") != 0 && strcmp(respuesta, "finalizar") != 0) {
+                printf("ERROR\n");
+                strcpy(respuesta, "");
+            }
+        } while (strcmp(respuesta, "") == 0);
+    } while (strcmp(respuesta, "continuar") == 0);
+
+    return 0;
+}
